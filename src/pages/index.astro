@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Loader from "@/components/Loader.astro";
+import Hero from "@/components/Hero.astro";
+import DashboardShowcase from "@/components/DashboardShowcase.astro";
+import CTASection from "@/components/CTASection.astro";
+import { de } from "@/i18n/de";
+
+const DASHBOARD_IMAGE = "/assets/dashboard-placeholder.svg";
+---
+
+<BaseLayout title={de.meta.title} description={de.meta.description} preloadImage={DASHBOARD_IMAGE}>
+  <Loader />
+
+  <main id="smooth-wrapper">
+    <Hero />
+    <DashboardShowcase image={DASHBOARD_IMAGE} />
+    <CTASection />
+  </main>
+
+  {/* Gezielt geladenes Client-Script (Astro bündelt via Vite, 0kB sonst) */}
+  <script>
+    import "@/lib/main";
+  </script>
+</BaseLayout>

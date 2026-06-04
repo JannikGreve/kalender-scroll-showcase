@@ -1,0 +1,39 @@
+---
+// Vollflächiger Loader, der bis window.load sichtbar bleibt.
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  <span class="loader__spinner"></span>
+</div>
+
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    transition: opacity 0.6s ease;
+  }
+
+  .loader.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loader__spinner {
+    width: 42px;
+    height: 42px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: loader-spin 0.8s linear infinite;
+  }
+
+  @keyframes loader-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

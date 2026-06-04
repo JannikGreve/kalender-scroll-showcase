@@ -1,0 +1,28 @@
+{
+  "name": "kalender-landing",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Scroll-driven calendar product showcase – Astro + Vite + GSAP + Lenis",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write \"src/**/*.{ts,astro,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,astro,css}\""
+  },
+  "dependencies": {
+    "astro": "^4.16.18",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18",
+    "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "prettier": "^3.4.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^5.7.3"
+  }
+}

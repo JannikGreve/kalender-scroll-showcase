@@ -1,0 +1,99 @@
+:root {
+  /* Lonetrail / Rhine Lab Palette (RGB-Tripel für rgba()-Nutzung) */
+  --ce-ink: 26 24 20;
+  --ce-bg: 237 230 214;
+  --ce-surface: 228 220 200;
+  --ce-border: 200 191 168;
+  --ce-accent: 212 98 26;
+  --ce-ghost: 168 159 144;
+
+  /* Semantische Aliasse, die der Rest der Seite nutzt */
+  --bg: rgb(var(--ce-bg));
+  --fg: rgb(var(--ce-ink));
+  --muted: rgb(var(--ce-ghost));
+  --accent: rgb(var(--ce-accent));
+  --border: rgba(var(--ce-border) / 0.5);
+  --surface: rgba(var(--ce-surface) / 0.85);
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max-w: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis übernimmt das Smooth-Scrolling */
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Body bis window.load gesperrt (verhindert Scrollen auf ungeladenes Bild) */
+body.is-loading {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Dark Mode: Bearded Theme Coffee ── */
+/*
+ * Palette abgeleitet von BeardedBear/bearded-theme – Coffee-Variante.
+ * Espresso-braune Hintergründe, warme Creme-Typografie, Terrakotta-Akzent.
+ *
+ * editor.background  → #2a1f1b  (Espresso, tiefstes Dunkel)
+ * sideBar.background → #221610  (etwas dunkler als Editor)
+ * editor.foreground  → #e2cdb8  (warmes Creme)
+ * comments           → #7a5c4a  (gedämpftes Braun)
+ * accent / keywords  → #d4845a  (Terrakotta-Orange)
+ * strings            → #c8a97a  (warmes Gold)
+ */
+[data-theme="dark"] {
+  --ce-ink: 226 205 184; /* #e2cdb8 – warmes Creme (Vordergrund)        */
+  --ce-bg: 42 31 27; /* #2a1f1b – Espresso (Seitenhintergrund)       */
+  --ce-surface: 55 40 33; /* #37281f – etwas heller als bg (Karten, Menu) */
+  --ce-border: 90 64 52; /* #5a4034 – sichtbare, warme Trennlinie        */
+  --ce-accent: 212 130 80; /* #d4824f – Terrakotta, etwas heller als Light */
+  --ce-ghost: 140 106 86; /* #8c6a56 – gedämpfter Mittenton (muted text)  */
+}
+
+/* Showcase-Hintergrund im Dark-Mode leicht anpassen */
+[data-theme="dark"] .showcase__visual {
+  background: radial-gradient(
+    120% 120% at 50% 0%,
+    rgba(var(--ce-surface) / 0.9) 0%,
+    rgb(var(--ce-bg)) 70%
+  );
+}
+
+/* Sanfter Theme-Wechsel für alle Farben */
+body {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}

@@ -1,0 +1,346 @@
+---
+import { de } from "@/i18n/de";
+---
+
+<div class="smenu" id="settings-menu">
+  {/* Hamburger-Button */}
+  <button
+    class="smenu__trigger"
+    id="smenu-trigger"
+    aria-label="Einstellungen öffnen"
+    aria-expanded="false"
+    aria-controls="smenu-panel"
+  >
+    <span class="smenu__bar"></span>
+    <span class="smenu__bar"></span>
+    <span class="smenu__bar"></span>
+  </button>
+
+  {/* Dropdown-Panel */}
+  <div class="smenu__panel" id="smenu-panel" role="dialog" aria-label="Einstellungen">
+    {/* Sprache */}
+    <div class="smenu__group">
+      <p class="smenu__label" data-i18n="settings.language">{de.settings.language}</p>
+      <div class="smenu__lang">
+        <button class="smenu__lang-item" data-lang="de">DE</button>
+        <button class="smenu__lang-item" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="smenu__divider"></div>
+
+    {/* Theme */}
+    <div class="smenu__group">
+      <p class="smenu__label" data-i18n="settings.theme">{de.settings.theme}</p>
+      <button class="smenu__theme-toggle" id="smenu-theme" aria-pressed="false">
+        <span class="smenu__theme-track">
+          <span class="smenu__theme-thumb"></span>
+        </span>
+        <span class="smenu__theme-label" id="smenu-theme-label" data-i18n="settings.themeLight"
+          >{de.settings.themeLight}</span
+        >
+      </button>
+    </div>
+  </div>
+</div>
+
+{/* Backdrop – schließt das Panel bei Klick außerhalb */}
+<div class="smenu__backdrop" id="smenu-backdrop" aria-hidden="true"></div>
+
+<style>
+  /* ── Positionierung ── */
+  .smenu {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.5rem;
+    z-index: 100;
+  }
+
+  /* ── Hamburger-Button ── */
+  .smenu__trigger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .smenu__trigger:hover {
+    background: var(--bg);
+    border-color: rgba(var(--ce-border) / 0.8);
+  }
+
+  .smenu__bar {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--fg);
+    border-radius: 1px;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+    transform-origin: center;
+  }
+
+  /* Bars beim Öffnen zu einem X */
+  .smenu.is-open .smenu__bar:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .smenu.is-open .smenu__bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .smenu.is-open .smenu__bar:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* ── Panel ── */
+  .smenu__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 200px;
+    padding: 1rem;
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(var(--ce-ink) / 0.12);
+
+    /* Animation */
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+    pointer-events: none;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
+  }
+
+  .smenu.is-open .smenu__panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* ── Gruppen ── */
+  .smenu__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .smenu__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .smenu__divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.8rem 0;
+  }
+
+  /* ── Sprach-Switcher ── */
+  .smenu__lang {
+    display: flex;
+    gap: 6px;
+  }
+
+  .smenu__lang-item {
+    flex: 1;
+    padding: 0.4rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .smenu__lang-item:hover {
+    color: var(--fg);
+    background: rgba(var(--ce-ink) / 0.06);
+  }
+
+  .smenu__lang-item.is-active {
+    color: var(--accent);
+    border-color: rgba(var(--ce-accent) / 0.3);
+    background: rgba(var(--ce-accent) / 0.08);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ── Theme-Toggle ── */
+  .smenu__theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--fg);
+  }
+
+  .smenu__theme-track {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: rgba(var(--ce-ink) / 0.12);
+    border: 1px solid var(--border);
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .smenu__theme-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease;
+  }
+
+  /* Aktiver Zustand (dark) */
+  .smenu__theme-toggle[aria-pressed="true"] .smenu__theme-track {
+    background: rgba(var(--ce-accent) / 0.2);
+    border-color: rgba(var(--ce-accent) / 0.4);
+  }
+
+  .smenu__theme-toggle[aria-pressed="true"] .smenu__theme-thumb {
+    transform: translateX(16px);
+    background: var(--accent);
+  }
+
+  .smenu__theme-label {
+    font-size: 0.9rem;
+  }
+
+  /* ── Backdrop ── */
+  .smenu__backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+  }
+
+  .smenu__backdrop.is-visible {
+    display: block;
+  }
+</style>
+
+<script>
+  import { applyTranslations, initI18n, type Locale } from "@/i18n/client";
+
+  const menu = document.getElementById("settings-menu")!;
+  const trigger = document.getElementById("smenu-trigger")!;
+  const backdrop = document.getElementById("smenu-backdrop")!;
+  const themeBtn = document.getElementById("smenu-theme")!;
+
+  // ── i18n initialisieren (localStorage / Browser-Sprache) ──
+  initI18n();
+  updateActiveLangButton();
+
+  // ── Panel öffnen / schließen ──
+  function openMenu() {
+    menu.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    backdrop.classList.add("is-visible");
+  }
+
+  function closeMenu() {
+    menu.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+    backdrop.classList.remove("is-visible");
+  }
+
+  trigger.addEventListener("click", () => {
+    menu.classList.contains("is-open") ? closeMenu() : openMenu();
+  });
+
+  backdrop.addEventListener("click", closeMenu);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  // ── Sprach-Buttons ──
+  function updateActiveLangButton() {
+    const current = (localStorage.getItem("lang") ?? "de") as Locale;
+    menu.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.lang === current);
+    });
+  }
+
+  menu.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTranslations(btn.dataset.lang as Locale);
+      updateActiveLangButton();
+    });
+  });
+
+  // ── Theme-Toggle ──
+  const html = document.documentElement;
+  const themeLabel = document.getElementById("smenu-theme-label")!;
+
+  function getThemeLabels() {
+    const lang = html.lang ?? "de";
+    return lang === "de" ? { light: "Hell", dark: "Dunkel" } : { light: "Light", dark: "Dark" };
+  }
+
+  function applyDark() {
+    html.setAttribute("data-theme", "dark");
+    themeBtn.setAttribute("aria-pressed", "true");
+    themeLabel.textContent = getThemeLabels().dark;
+    // data-i18n überschreiben damit applyTranslations nicht zurücksetzt
+    themeLabel.dataset.i18n = "settings.themeDark";
+  }
+
+  function applyLight() {
+    html.removeAttribute("data-theme");
+    themeBtn.setAttribute("aria-pressed", "false");
+    themeLabel.textContent = getThemeLabels().light;
+    themeLabel.dataset.i18n = "settings.themeLight";
+  }
+
+  if (localStorage.getItem("theme") === "dark") applyDark();
+
+  themeBtn.addEventListener("click", () => {
+    const isDark = html.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      applyLight();
+      localStorage.setItem("theme", "light");
+    } else {
+      applyDark();
+      localStorage.setItem("theme", "dark");
+    }
+  });
+</script>

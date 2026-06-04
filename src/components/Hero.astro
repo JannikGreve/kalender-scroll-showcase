@@ -1,0 +1,52 @@
+---
+import { de } from "@/i18n/de";
+---
+
+<section class="hero">
+  <div class="hero__inner">
+    <p class="hero__eyebrow" data-i18n="hero.eyebrow">{de.hero.eyebrow}</p>
+    <h1 class="hero__title" data-i18n-html="hero.title" set:html={de.hero.title} />
+    <p class="hero__subtitle" data-i18n="hero.subtitle">{de.hero.subtitle}</p>
+    <p class="hero__hint" data-i18n="hero.scrollHint">{de.hero.scrollHint}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 0 6vw;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  .hero__subtitle {
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+  }
+
+  .hero__hint {
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+</style>
